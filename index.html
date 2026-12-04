@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Arrange counted stitches on a grid, preview the reverse-side path, and estimate thread length by color.">
+  <title>Embroidery Stitch Path Planner</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main class="lab embroidery">
+  <div class="intro"><div><h1>Embroidery Stitch Path Planner</h1><p>Arrange counted stitches on a grid, preview the reverse-side path, and estimate thread length by color.</p></div><a href="https://github.com/netcodermike/embroidery-stitch-path-planner">Project source ↗</a></div>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="stage-title">
+      <h2 id="stage-title">Stitch map</h2>
+      <svg id="plot" class="plot" viewBox="0 0 600 360" role="img" aria-label="Counted cross-stitch grid with editable stitch colors and a reversible route preview"></svg>
+      <dl id="stats" class="stats"></dl>
+      <div id="results"></div>
+      <p id="status" aria-live="polite"></p>
+    </section>
+    <section class="panel settings" aria-label="Experiment controls">
+      <h2>Controls</h2>
+
+      <label>Thread
+        <select id="thread"><option value="violet">Violet</option><option value="mint">Mint</option></select>
+      </label>
+      <label>View
+        <select id="face"><option value="front">Front stitches</option><option value="back">Reverse path</option></select>
+      </label>
+      <label>Stitch pitch (mm)<input id="pitch" type="number" min="1" max="10" step=".1" value="2.5"></label>
+      <div class="action-row"><button type="button" id="example">Load example</button>
+        <button type="button" id="clear">Clear grid</button></div>
+
+      <details><summary>How it works</summary><p>Click a cell to place the selected color. Clicking a cell of the same color removes it. For each thread, the route follows placement order. Each front cross draws two diagonals. The reverse view includes the link between those legs and travel to the next cell. Estimates exclude tails, knots, and slack.</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
