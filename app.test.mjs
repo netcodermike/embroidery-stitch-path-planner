@@ -20,3 +20,12 @@ test('rejects overlapping cells and invalid pitch', () => {
   assert.throws(() => stitchRoutes([[0, 0, 'mint'], [0, 0, 'violet']], 2), RangeError);
   assert.throws(() => stitchRoutes([], .5), RangeError);
 });
+
+test('nearest-next placement can shorten reverse-side distance', () => {
+  const points = [[0,0,'mint'], [7,0,'mint'], [1,0,'mint']];
+  const ordered = stitchRoutes(points, 2);
+  const nearest = stitchRoutes(points, 2, 'nearest');
+  assert.equal(nearest.mint.frontLength, ordered.mint.frontLength);
+  assert.ok(nearest.mint.backLength < ordered.mint.backLength);
+  assert.throws(() => stitchRoutes([[1,2,'mint','extra']], 2), RangeError);
+});
